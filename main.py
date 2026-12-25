@@ -109,6 +109,17 @@ async def run_bot():
         if base.startswith("https://"):
             rows.append([InlineKeyboardButton(text="📱 Открыть приложение",web_app=WebAppInfo(url=base))])
         return InlineKeyboardMarkup(inline_keyboard=rows)
+    def wallet_keyboard():
+        rows=[
+          [InlineKeyboardButton(text="·1·",callback_data="asset_1"),InlineKeyboardButton(text="2",callback_data="asset_2"),InlineKeyboardButton(text="3",callback_data="asset_3"),InlineKeyboardButton(text="4 ›",callback_data="asset_4"),InlineKeyboardButton(text="7 »",callback_data="asset_7")],
+          [InlineKeyboardButton(text="⬇ Пополнение",callback_data="deposit"),InlineKeyboardButton(text="⬆ Вывод",callback_data="withdraw")],
+          [InlineKeyboardButton(text="💼 Общий баланс",callback_data="total")],
+          [InlineKeyboardButton(text="🔄 Перевод между балансами",callback_data="internal_transfer")],
+          [InlineKeyboardButton(text="🔗 Повысить безопасность",callback_data="security")],
+          [InlineKeyboardButton(text="👛 Отображение балансов",callback_data="balance_display")],
+          [InlineKeyboardButton(text="⬅ Назад",callback_data="home")]
+        ]
+        return InlineKeyboardMarkup(inline_keyboard=rows)
     @dp.message(CommandStart())
     async def start(message:Message):
         await message.answer("🚀 <b>xRocket</b> — это демо-бот-кошелёк для получения, отправки, покупки и хранения криптовалюты в Telegram.\n\nО возможностях читай в разделах меню ниже.\n\n<i>Тестовая версия: все балансы виртуальные, реальные платежи и переводы отключены.</i>",reply_markup=keyboard(),parse_mode="HTML")
@@ -130,7 +141,13 @@ async def run_bot():
         "receipts":"🧾 Чеки · демо","bills":"📑 Счета · демо","subs":"🗓 Подписки · демо",
         "about":"🚀 Об xRocket · демонстрационный проект","commands":"🟦 /start — меню, /menu — показать меню",
         "settings":"⚙️ Настройки · демо","collapse":"Меню свёрнуто. Используй /menu, чтобы открыть его снова."}
-        if k=="collapse": await call.message.edit_text(labels[k])
+        if k=="wallet":
+            wallet_text="👛 <b>Мой кошелёк</b>\n\n🟢 <b>USDT:</b> 0 USDT\n🚀 <b>XROCK:</b> 0 XROCK\n🔵 <b>USDC:</b> 0 USDC\n💎 <b>GRAM:</b> 0 GRAM\n◎ <b>SOL:</b> 0 SOL\n♦ <b>ETH:</b> 0 ETH\n₿ <b>BTC:</b> 0 BTC\n🔴 <b>TRX:</b> 0 TRX\n🟡 <b>BNB:</b> 0 BNB\n\nЧтобы настроить отображение, нажми кнопку «Отображение балансов».\n\n<i>Все значения демонстрационные.</i>"
+            await call.message.edit_text(wallet_text,reply_markup=wallet_keyboard(),parse_mode="HTML")
+        elif k in ("asset_1","asset_2","asset_3","asset_4","asset_7","total","internal_transfer","security","balance_display"):
+            extra={"asset_1":"Страница активов 1/7","asset_2":"Страница активов 2/7","asset_3":"Страница активов 3/7","asset_4":"Страница активов 4/7","asset_7":"Страница активов 7/7","total":"Общий баланс: 0.00 USD","internal_transfer":"Перевод между балансами недоступен в демо-режиме.","security":"Настройки безопасности · демо","balance_display":"Отображение балансов · демо"}
+            await call.message.edit_text("👛 <b>"+extra[k]+"</b>\n\nВсе балансы виртуальные. Реальные операции отключены.",reply_markup=wallet_keyboard(),parse_mode="HTML")
+        elif k=="collapse": await call.message.edit_text(labels[k])
         elif k in labels:
             rows=[]
             if base.startswith("https://"): rows.append([InlineKeyboardButton(text="📱 Открыть приложение",web_app=WebAppInfo(url=base))])
