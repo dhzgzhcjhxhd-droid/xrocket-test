@@ -46,7 +46,7 @@ def valid_init_data(data):
     try: auth_date = int(values.get("auth_date", "0"))
     except ValueError: return False
     if not received or abs(time.time()-auth_date)>86400: return False
-    check = "\\n".join(f"{k}={v}" for k,v in sorted(values.items()))
+    check = "\n".join(f"{k}={v}" for k,v in sorted(values.items()))
     secret = hmac.new(b"WebAppData", TOKEN.encode(), hashlib.sha256).digest()
     return hmac.compare_digest(hmac.new(secret, check.encode(), hashlib.sha256).hexdigest(), received)
 
