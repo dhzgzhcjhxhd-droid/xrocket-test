@@ -96,7 +96,7 @@ async def run_bot():
     base=os.getenv("PUBLIC_BASE_URL","").rstrip("/")
     def keyboard():
         rows=[
-          [InlineKeyboardButton(text="💼 Кошелёк · 0.00 $",callback_data="wallet")],
+          [InlineKeyboardButton(text="👛 Кошелёк · 0.00 $",callback_data="wallet")],
           [InlineKeyboardButton(text="⬇ Пополнить",callback_data="deposit"),InlineKeyboardButton(text="⬆ Вывести",callback_data="withdraw")],
           [InlineKeyboardButton(text="🟢 Биржа",callback_data="trade"),InlineKeyboardButton(text="🔄 Обмен",callback_data="exchange")],
           [InlineKeyboardButton(text="💸 Купить/Продать",callback_data="buy"),InlineKeyboardButton(text="🪙 P2P Маркет",callback_data="p2p")],
@@ -106,11 +106,12 @@ async def run_bot():
           [InlineKeyboardButton(text="🚀 Об xRocket",callback_data="about"),InlineKeyboardButton(text="🟦 Команды",callback_data="commands")],
           [InlineKeyboardButton(text="⚙️ Настройки",callback_data="settings"),InlineKeyboardButton(text="🔼 Свернуть меню",callback_data="collapse")]
         ]
-        if base.startswith("https://"): rows.append([InlineKeyboardButton(text="📱 Открыть приложение",web_app=WebAppInfo(url=base))])
+        if base.startswith("https://"):
+            rows.append([InlineKeyboardButton(text="📱 Открыть приложение",web_app=WebAppInfo(url=base))])
         return InlineKeyboardMarkup(inline_keyboard=rows)
     @dp.message(CommandStart())
     async def start(message:Message):
-        await message.answer("🚀 <b>xRocket — демо-бот кошелёк</b>\n\nПолучение, отправка и хранение криптовалюты здесь представлены только как интерфейсная демонстрация. Все балансы равны нулю.\n\nО возможностях смотри в разделах меню ниже.",reply_markup=keyboard(),parse_mode="HTML")
+        await message.answer("🚀 <b>xRocket</b> — это демо-бот-кошелёк для получения, отправки, покупки и хранения криптовалюты в Telegram.\n\nО возможностях читай в разделах меню ниже.\n\n<i>Тестовая версия: все балансы виртуальные, реальные платежи и переводы отключены.</i>",reply_markup=keyboard(),parse_mode="HTML")
     @dp.message(Command("menu"))
     async def menu(message:Message): await message.answer("Главное меню:",reply_markup=keyboard())
     @dp.callback_query()
